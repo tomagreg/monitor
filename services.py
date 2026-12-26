@@ -12,6 +12,9 @@ SERVICES = [
     {"name": "Postroom",     "systemd": "postroom",     "url": "http://100.67.37.21:5002", "controllable": True},
     {"name": "Shoals",       "systemd": "shoals",       "url": "http://100.67.37.21:5003", "controllable": True},
     {"name": "Memo",         "systemd": "memo",         "url": "http://100.67.37.21:5005", "controllable": True},
+    {"name": "Synapse",      "systemd": "synapse",      "url": "http://100.67.37.21:5004", "controllable": True},
+    {"name": "Candidatures", "systemd": "candidatures", "url": "http://100.67.37.21:5006", "controllable": True},
+    {"name": "Solera",       "systemd": "solera",       "url": "http://100.67.37.21:5007", "controllable": True},
 ]
 
 # Proxy de journalisation du LXC llm (Ollama), lu par /api/llm.
