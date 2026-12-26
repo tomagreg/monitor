@@ -9,7 +9,7 @@ SERVICES = [
     {"name": "Cloudflared",  "systemd": "cloudflared",  "url": None,                   "controllable": False},
     {"name": "Tailscale",    "systemd": "tailscaled",   "url": None,                   "controllable": False},
     {"name": "MCP Obsidian", "systemd": "mcp-obsidian", "url": None,                   "controllable": True},
-    {"name": "Postroom Dashboard", "systemd": "postroom-dashboard", "url": "http://100.67.37.21:5002", "controllable": True},
+    {"name": "Postroom",     "systemd": "postroom",     "url": "http://100.67.37.21:5002", "controllable": True},
     {"name": "Shoals",       "systemd": "shoals",       "url": "http://100.67.37.21:5003", "controllable": True},
     {"name": "Memo",         "systemd": "memo",         "url": "http://100.67.37.21:5005", "controllable": True},
 ]
