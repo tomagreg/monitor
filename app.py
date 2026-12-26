@@ -110,6 +110,7 @@ def api_services():
             "status":       get_service_status(svc["systemd"]),
             "url":          svc.get("url"),
             "controllable": svc.get("controllable", False),
+            "disabled":     svc.get("disabled", False),
         })
     return jsonify(result)
 
@@ -154,6 +155,9 @@ def api_service_action(unit):
     known_units = {svc["systemd"] for svc in SERVICES}
     if unit not in known_units:
         return jsonify({"error": "unknown service"}), 404
+
+    if any(svc["systemd"] == unit and svc.get("disabled") for svc in SERVICES):
+        return jsonify({"error": "service disabled"}), 403
 
     action = request.json.get("action") if request.is_json else None
     if action not in ("start", "stop", "restart"):

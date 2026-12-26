@@ -92,6 +92,7 @@
       v-for="svc in appServices"
       :key="svc.systemd"
       class="svc-card"
+      :class="{ disabled: svc.disabled }"
     >
       <div class="svc-top">
         <div class="svc-indicator" :class="svc.status"></div>
@@ -100,24 +101,24 @@
           <div class="svc-unit">{{ svc.systemd }}.service</div>
           <a v-if="svc.url" :href="svc.url" target="_blank" class="svc-link">↗ {{ svc.url.replace('https://','') }}</a>
         </div>
-        <div class="svc-badge" :class="svc.status">{{ svc.status }}</div>
+        <div class="svc-badge" :class="svc.status">{{ svc.disabled && svc.status !== 'active' ? 'hors service' : svc.status }}</div>
       </div>
       <div v-if="svc.controllable" class="svc-actions">
         <button
           v-if="svc.status === 'active'"
           class="btn-svc btn-stop"
-          :disabled="busy[svc.systemd]"
+          :disabled="svc.disabled || busy[svc.systemd]"
           @click="serviceAction(svc, 'stop')"
         >{{ busy[svc.systemd] === 'stop' ? '…' : '■ stop' }}</button>
         <button
           v-else
           class="btn-svc btn-start"
-          :disabled="busy[svc.systemd]"
+          :disabled="svc.disabled || busy[svc.systemd]"
           @click="serviceAction(svc, 'start')"
         >{{ busy[svc.systemd] === 'start' ? '…' : '▶ start' }}</button>
         <button
           class="btn-svc btn-restart"
-          :disabled="busy[svc.systemd]"
+          :disabled="svc.disabled || busy[svc.systemd]"
           @click="serviceAction(svc, 'restart')"
         >{{ busy[svc.systemd] === 'restart' ? '…' : '↺ restart' }}</button>
         <button

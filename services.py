@@ -1,10 +1,11 @@
 # ── services.py ──────────────────────────────────────────────────────────────
 # Ajoute une entrée ici pour chaque service à surveiller.
 # "systemd" = nom exact de l'unité systemd (sans .service)
+# "disabled" = service volontairement hors service : carte grisée, actions refusées
 # ─────────────────────────────────────────────────────────────────────────────
 
 SERVICES = [
-    {"name": "BarTracker",   "systemd": "bartracker",   "url": "https://bartrackr.fr", "controllable": True},
+    {"name": "BarTracker",   "systemd": "bartracker",   "url": None,                   "controllable": True, "disabled": True},
     {"name": "Cloudflared",  "systemd": "cloudflared",  "url": None,                   "controllable": False},
     {"name": "Tailscale",    "systemd": "tailscaled",   "url": None,                   "controllable": False},
     {"name": "MCP Obsidian", "systemd": "mcp-obsidian", "url": None,                   "controllable": True},

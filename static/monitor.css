@@ -248,6 +248,9 @@
       transition: border-color 0.2s, transform 0.1s;
     }
     .svc-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+    .svc-card.disabled { opacity: 0.45; filter: grayscale(1); }
+    .svc-card.disabled:hover { border-color: var(--border); transform: none; }
+    .svc-card.disabled .btn-svc { cursor: not-allowed; }
     .svc-top {
       display: flex;
       align-items: center;
